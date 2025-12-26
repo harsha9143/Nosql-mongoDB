@@ -1,0 +1,34 @@
+<div
+  class="card mb-3 shadow-sm border-0"
+  data-id="<%= (product && (product._id || product.id)) || '' %>"
+>
+  <div class="card-body d-flex align-items-center justify-content-between">
+    <!-- Product Info -->
+    <div>
+      <h6 class="mb-1 fw-semibold">
+        <%= product ? product.name : 'Unnamed product' %>
+      </h6>
+      <small class="text-muted">
+        Quantity:
+        <strong><%= quantity || 1 %></strong>
+      </small>
+    </div>
+
+    <!-- Actions -->
+    <div class="text-end">
+      <div class="fw-bold text-primary fs-6 mb-2">
+        ₹<%= quantity * product.price || 0 %>
+      </div>
+
+      <form
+        action="/remove-from-cart/<%= (product && (product._id || product.id)) || '' %>"
+        method="POST"
+      >
+        <input type="hidden" name="userId" value="694e044d6a2119a61a62e0bc" />
+        <button type="submit" class="btn btn-outline-danger btn-sm">
+          Remove
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
